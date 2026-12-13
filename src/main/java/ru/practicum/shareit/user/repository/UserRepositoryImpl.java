@@ -6,8 +6,10 @@ import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.user.model.User;
 import ru.practicum.shareit.utils.IdSequenceGenerator;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import static org.springframework.util.ObjectUtils.isEmpty;
 
@@ -48,16 +50,26 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public Collection<User> findAll() {
+        return users.values();
+    }
+
+    @Override
     public void remove(Long id) {
         users.values().removeIf(u -> u.getId() == id);
     }
 
+    @Override
+    public void clear() {
+        users.clear();
+    }
+
     private void confirmEmailDuplicate(String email) {
-        boolean duplicatedEmail = users.values().stream()
+        boolean existed = users.values().stream()
                 .anyMatch(v -> v.getEmail().equals(email));
 
-        if (duplicatedEmail) {
-            throw new DuplicatedDataException("Email уже используется");
+        if (existed) {
+            throw new DuplicatedDataException("Email " + email + " уже используется");
         }
     }
 }
