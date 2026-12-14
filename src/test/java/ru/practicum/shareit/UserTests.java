@@ -1,8 +1,12 @@
 package ru.practicum.shareit;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import ru.practicum.shareit.base.BaseTest;
 import ru.practicum.shareit.user.dto.UserDto;
+import ru.practicum.shareit.user.repository.UserRepository;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -14,6 +18,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 public class UserTests extends BaseTest {
+    @BeforeEach
+    public void setUp() {
+        userRepository.clear();
+    }
 
     @Test
     @DisplayName("Успешное создание пользователя")
@@ -31,7 +39,9 @@ public class UserTests extends BaseTest {
                 .andExpect(jsonPath("$.email").value("katy@pochta.ru"))
                 .andExpect(jsonPath("$.name").value("Katy"));
 
-        assertThat(userRepository.findAll()).hasSize(1);
+        assertThat(userRepository.findAll())
+                .as("Количество созданных пользователей")
+                .hasSize(1);
     }
 
     @Test
@@ -49,7 +59,9 @@ public class UserTests extends BaseTest {
                 .andExpect(jsonPath("$.error")
                         .value(containsString("Электронная почта не должна быть пустой")));
 
-        assertThat(userRepository.findAll()).hasSize(0);
+        assertThat(userRepository.findAll())
+                .as("Количество созданных пользователей")
+                .hasSize(0);
     }
 
     @Test
@@ -67,7 +79,9 @@ public class UserTests extends BaseTest {
                 .andExpect(jsonPath("$.error")
                         .value(containsString("Электронная почта не должна быть пустой")));
 
-        assertThat(userRepository.findAll()).hasSize(0);
+        assertThat(userRepository.findAll())
+                .as("Количество созданных пользователей")
+                .hasSize(0);
     }
 
     @Test
@@ -85,7 +99,9 @@ public class UserTests extends BaseTest {
                 .andExpect(jsonPath("$.email").value("katy@pochta.ru"))
                 .andExpect(jsonPath("$.name").doesNotExist());
 
-        assertThat(userRepository.findAll()).hasSize(1);
+        assertThat(userRepository.findAll())
+                .as("Количество созданных пользователей")
+                .hasSize(1);
     }
 
     @Test
@@ -113,7 +129,9 @@ public class UserTests extends BaseTest {
                 .andExpect(jsonPath("$.error")
                         .value(containsString("Email katy@pochta.ru уже используется")));
 
-        assertThat(userRepository.findAll()).hasSize(1);
+        assertThat(userRepository.findAll())
+                .as("Количество созданных пользователей")
+                .hasSize(1);
     }
 
     @Test

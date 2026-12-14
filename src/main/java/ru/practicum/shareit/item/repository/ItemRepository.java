@@ -14,4 +14,6 @@ public interface ItemRepository {
     List<Item> findAll(Long ownerId);
 
     List<Item> find(String text);
+
+    void clear();
 }

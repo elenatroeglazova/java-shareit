@@ -77,4 +77,9 @@ public class ItemRepositoryImpl implements ItemRepository {
                         && i.getAvailable())
                 .toList();
     }
+
+    @Override
+    public void clear() {
+        items.clear();
+    }
 }
