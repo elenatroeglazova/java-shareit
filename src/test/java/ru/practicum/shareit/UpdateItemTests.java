@@ -19,6 +19,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class UpdateItemTests extends ItemBaseTest {
     @BeforeAll
     public void createUser() throws Exception {
+        userRepository.clear();
+
         UserDto userDto = UserDto.builder()
                 .email("katy@pochta.ru")
                 .name("Katy")
