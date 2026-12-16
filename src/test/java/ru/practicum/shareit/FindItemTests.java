@@ -19,6 +19,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class FindItemTests extends ItemBaseTest {
     @BeforeAll
     public void prepare() throws Exception {
+        userRepository.clear();
+        itemRepository.clear();
+
         UserDto userDto;
         ItemDto itemDto;
 
