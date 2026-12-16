@@ -1,17 +1,13 @@
 package ru.practicum.shareit.item.repository;
 
 import org.springframework.stereotype.Repository;
-import ru.practicum.shareit.exception.NotAuthorizedException;
-import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.model.Item;
 import ru.practicum.shareit.utils.IdSequenceGenerator;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-
-import static org.springframework.util.ObjectUtils.isEmpty;
+import java.util.Optional;
 
 @Repository
 public class ItemRepositoryImpl implements ItemRepository {
@@ -26,34 +22,15 @@ public class ItemRepositoryImpl implements ItemRepository {
 
     @Override
     public Item update(Long itemId, Item item) {
-        Item updating = find(itemId);
-
-        if (!Objects.equals(updating.getOwnerId(), item.getOwnerId())) {
-            throw new NotAuthorizedException("Пользователю с id=" + item.getOwnerId() +
-                    " не доступно редактирование проедмета с id=" + updating.getOwnerId());
-        }
-
-        if (!isEmpty(item.getName())) {
-            updating.setName(item.getName());
-        }
-
-        if (!isEmpty(item.getDescription())) {
-            updating.setDescription(item.getDescription());
-        }
-
-        if (!isEmpty(item.getAvailable())) {
-            updating.setAvailable(item.getAvailable());
-        }
-
-        return updating;
+        return items.put(itemId, item);
     }
 
     @Override
-    public Item find(Long id) {
-        return items.values().stream()
-                .filter(i -> i.getId() == id)
-                .findFirst()
-                .orElseThrow(() -> new NotFoundException("Вещь с id=" + id + " не найдена"));
+    public Optional<Item> find(Long id) {
+        Item item = items.get(id);
+        return item == null
+                ? Optional.empty()
+                : Optional.of(item);
     }
 
     @Override

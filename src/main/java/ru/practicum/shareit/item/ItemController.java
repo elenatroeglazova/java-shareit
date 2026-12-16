@@ -1,7 +1,7 @@
 package ru.practicum.shareit.item;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.service.ItemService;
@@ -37,7 +37,7 @@ public class ItemController {
     @PostMapping
     @ResponseStatus(CREATED)
     public ItemDto add(@RequestHeader("X-Sharer-User-Id") Long userId,
-                       @Validated @RequestBody ItemDto itemDto) {
+                       @Valid @RequestBody ItemDto itemDto) {
         return itemService.addNewItem(userId, itemDto);
     }
 

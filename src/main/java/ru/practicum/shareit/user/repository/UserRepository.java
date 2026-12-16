@@ -3,6 +3,7 @@ package ru.practicum.shareit.user.repository;
 import ru.practicum.shareit.user.model.User;
 
 import java.util.Collection;
+import java.util.Optional;
 
 public interface UserRepository {
 
@@ -10,11 +11,13 @@ public interface UserRepository {
 
     User update(Long id, User user);
 
-    User find(Long id);
+    Optional<User> find(Long id);
 
     Collection<User> findAll();
 
     void remove(Long id);
 
     void clear();
+
+    boolean emailIsExisted(String email);
 }
